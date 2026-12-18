@@ -30,7 +30,7 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         allow-unsafe-pr-checkout: true
         with:
           ref: ${{ github.event.pull_request.head.sha }}
@@ -191,7 +191,7 @@ jobs:
           done
           echo "Timed out waiting for pull request #${PR_NUMBER} to merge." >&2
           exit 1
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         allow-unsafe-pr-checkout: true
         with:
           ref: ${{ steps.merge.outputs.merge_sha }}
