@@ -31,10 +31,10 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@v7
-        allow-unsafe-pr-checkout: true
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
+          allow-unsafe-pr-checkout: true
       - id: metadata
         uses: dependabot/fetch-metadata@v2
         with:
@@ -192,10 +192,10 @@ jobs:
           echo "Timed out waiting for pull request #${PR_NUMBER} to merge." >&2
           exit 1
       - uses: actions/checkout@v7
-        allow-unsafe-pr-checkout: true
         with:
           ref: ${{ steps.merge.outputs.merge_sha }}
           fetch-depth: 0
+          allow-unsafe-pr-checkout: true
       - name: Tag merged version
         env:
           MERGE_SHA: ${{ steps.merge.outputs.merge_sha }}
